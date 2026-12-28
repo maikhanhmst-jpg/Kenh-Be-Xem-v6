@@ -1,0 +1,2312 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Kênh Bé Xem (v6)</title>
+
+  <!-- iOS & Mobile Standalone Web App Meta Tags -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Kênh Bé Xem" />
+  <meta id="themeColorMeta" name="theme-color" content="#FFF8F0" />
+
+  <!-- Inline SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23FF6B6B'/%3E%3Cstop offset='100%25' stop-color='%23FFA149'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='40' fill='url(%23g)'/%3E%3Crect x='30' y='44' width='120' height='92' rx='22' fill='%23FFFFFF'/%3E%3Cpolygon points='78,68 78,112 114,90' fill='%23FF6B6B'/%3E%3Cpath d='M68 32 L82 46 M112 32 L98 46' stroke='%23FFFFFF' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E" />
+
+  <!-- Apple Touch Icon (SVG fallback, upgraded to 180x180 PNG via offscreen canvas) -->
+  <link id="apple-touch-icon" rel="apple-touch-icon" sizes="180x180" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23FF6B6B'/%3E%3Cstop offset='100%25' stop-color='%23FFA149'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='40' fill='url(%23g)'/%3E%3Crect x='30' y='44' width='120' height='92' rx='22' fill='%23FFFFFF'/%3E%3Cpolygon points='78,68 78,112 114,90' fill='%23FF6B6B'/%3E%3Cpath d='M68 32 L82 46 M112 32 L98 46' stroke='%23FFFFFF' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E" />
+
+  <!-- Inline Web App Manifest -->
+  <link id="web-manifest" rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22K%C3%AAnh%20B%C3%A9%20Xem%22%2C%22short_name%22%3A%22K%C3%AAnh%20B%C3%A9%20Xem%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23FFF8F0%22%2C%22theme_color%22%3A%22%23FF6B6B%22%7D" />
+
+  <script>
+    // Generate crisp 180x180 PNG Apple Touch Icon safely
+    (function () {
+      try {
+        var canvas = document.createElement('canvas');
+        canvas.width = 180;
+        canvas.height = 180;
+        var ctx = canvas.getContext('2d');
+        if (!ctx) return;
+
+        var grad = ctx.createLinearGradient(0, 0, 180, 180);
+        grad.addColorStop(0, '#FF6B6B');
+        grad.addColorStop(1, '#FFA149');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, 180, 180);
+
+        ctx.strokeStyle = '#FFFFFF';
+        ctx.lineWidth = 8;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(64, 28);
+        ctx.lineTo(80, 48);
+        ctx.moveTo(116, 28);
+        ctx.lineTo(100, 48);
+        ctx.stroke();
+
+        var x = 28, y = 46, w = 124, h = 92, r = 24;
+        ctx.fillStyle = '#FFFFFF';
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.lineTo(x + w - r, y);
+        ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+        ctx.lineTo(x + w, y + h - r);
+        ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+        ctx.lineTo(x + r, y + h);
+        ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+        ctx.lineTo(x, y + r);
+        ctx.quadraticCurveTo(x, y, x + r, y);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.arc(58, 146, 7, 0, Math.PI * 2);
+        ctx.arc(122, 146, 7, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#FF6B6B';
+        ctx.beginPath();
+        ctx.moveTo(76, 68);
+        ctx.lineTo(76, 116);
+        ctx.lineTo(116, 92);
+        ctx.closePath();
+        ctx.fill();
+
+        var link = document.getElementById('apple-touch-icon');
+        if (link) link.href = canvas.toDataURL('image/png');
+      } catch (e) {}
+    })();
+  </script>
+
+  <style>
+    :root {
+      --bg: #FFF8F0;
+      --card: #FFFFFF;
+      --coral: #FF6B6B;
+      --coral-dark: #E85555;
+      --amber: #F59E0B;
+      --sky: #0EA5E9;
+      --emerald: #10B981;
+      --text: #1E293B;
+      --muted: #64748B;
+      --border: #F1E4D8;
+      --radius-lg: 22px;
+      --radius-md: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100%;
+      overflow-y: auto;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Rounded", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      overscroll-behavior-y: contain;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    /* CRITICAL FIX FOR FULLSCREEN WHITE BAR ON iOS / iPadOS */
+    html.player-open,
+    body.player-open {
+      background: #000000 !important;
+      background-color: #000000 !important;
+      overflow: hidden !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      height: 100% !important;
+    }
+
+    /* CRITICAL FIX FOR iOS/iPadOS STANDALONE KEYBOARD:
+       Never apply user-select: none or touch-action: manipulation globally to inputs/forms.
+       Keep font-size >= 16px and native text selection enabled on all form controls. */
+    input, textarea, select {
+      -webkit-user-select: text !important;
+      user-select: text !important;
+      -webkit-touch-callout: default !important;
+      touch-action: auto !important;
+      pointer-events: auto !important;
+      -webkit-appearance: none;
+      appearance: none;
+      font-size: 16px !important;
+      font-family: inherit;
+    }
+
+    button, .no-select {
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+      touch-action: manipulation;
+      font-family: inherit;
+    }
+
+    .hidden { display: none !important; }
+
+    /* ==================== HEADER ==================== */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 248, 240, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 2px solid var(--border);
+      padding-top: max(12px, env(safe-area-inset-top));
+      padding-left: max(16px, env(safe-area-inset-left));
+      padding-right: max(16px, env(safe-area-inset-right));
+      padding-bottom: 12px;
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #FF6B6B, #FFA149);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 20px;
+      box-shadow: 0 4px 10px rgba(255, 107, 107, 0.3);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--text);
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .v-badge {
+      font-size: 11px;
+      font-weight: 800;
+      background: #FFE4E1;
+      color: var(--coral-dark);
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .timer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: #FEF3C7;
+      border: 2px solid #FDE68A;
+      color: #B45309;
+      font-weight: 800;
+      font-size: 14px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .timer-pill.warning {
+      background: #FEE2E2;
+      border-color: #FCA5A5;
+      color: #B91C1C;
+    }
+
+    .btn-parent-lock {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      border: 2px solid var(--border);
+      background: #FFFFFF;
+      color: var(--muted);
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+    .btn-parent-lock:active { transform: scale(0.94); }
+
+    /* ==================== KID VIEW MAIN ==================== */
+    .kid-main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding-top: 16px;
+      padding-left: max(16px, env(safe-area-inset-left));
+      padding-right: max(16px, env(safe-area-inset-right));
+      padding-bottom: max(32px, env(safe-area-inset-bottom));
+    }
+
+    .channel-tabs {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .channel-tabs::-webkit-scrollbar { display: none; }
+
+    .channel-tab {
+      flex-shrink: 0;
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 2px solid var(--border);
+      background: #FFFFFF;
+      color: var(--text);
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .channel-tab.active {
+      background: var(--coral);
+      border-color: var(--coral-dark);
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(255, 107, 107, 0.3);
+    }
+    .channel-tab:active { transform: scale(0.96); }
+
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 18px;
+    }
+
+    .video-card {
+      background: var(--card);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 6px 18px rgba(30, 41, 59, 0.08);
+      cursor: pointer;
+      text-align: left;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .video-card:active { transform: scale(0.97); }
+
+    .thumb-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #E2E8F0;
+      overflow: hidden;
+    }
+    .thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .thumb-play {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0, 0, 0, 0.12);
+    }
+    .thumb-play-circle {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--coral);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+    }
+    .playlist-tag {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(79, 70, 229, 0.95);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 10px;
+    }
+
+    .card-body {
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+    .card-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.35;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .card-channel {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      align-self: flex-start;
+      font-size: 12px;
+      font-weight: 700;
+      color: #0369A1;
+      background: #E0F2FE;
+      padding: 4px 10px;
+      border-radius: 999px;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 56px 20px;
+      background: #FFFFFF;
+      border-radius: var(--radius-lg);
+      border: 2px dashed var(--border);
+      color: var(--muted);
+    }
+
+    /* ==================== EDGE-TO-EDGE FULLSCREEN PLAYER ==================== */
+    #playerModal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      width: 100vw;
+      height: 100%;
+      min-height: 100vh;
+      min-height: 100dvh;
+      min-height: -webkit-fill-available;
+      background: #000000;
+      z-index: 9999;
+      overflow: hidden;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Pure black backdrop extending past safe-area to prevent any bottom white gap */
+    #playerBlackBackdrop {
+      position: absolute;
+      inset: -4px;
+      background: #000000;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    #ytPlayerContainer,
+    #ytPlayerContainer iframe {
+      position: absolute;
+      inset: 0;
+      width: 100% !important;
+      height: 100% !important;
+      border: 0 !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      background: #000000 !important;
+      pointer-events: none !important;
+      display: block !important;
+      z-index: 1;
+    }
+
+    /* Transparent Touch Shield blocking YouTube logo / Watch on YouTube */
+    #touchShield {
+      position: absolute;
+      inset: 0;
+      z-index: 10;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    /* Dark overlay when paused/ended to hide YouTube suggestions */
+    #pausedOverlay {
+      position: absolute;
+      inset: 0;
+      z-index: 20;
+      background: rgba(0, 0, 0, 0.78);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .big-play-btn {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.95);
+      color: #0F172A;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+      cursor: pointer;
+    }
+    .big-play-btn:active { transform: scale(0.94); }
+
+    /* PERSISTENT TOP HUD (NEVER AUTO-HIDES WHILE PLAYING) */
+    #persistentTopHud {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 35;
+      pointer-events: none;
+      background: linear-gradient(to bottom, rgba(0, 0, 0, 0.78) 0%, rgba(0, 0, 0, 0.35) 70%, transparent 100%);
+      padding-top: max(12px, env(safe-area-inset-top));
+      padding-left: max(14px, env(safe-area-inset-left));
+      padding-right: max(14px, env(safe-area-inset-right));
+      padding-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .hud-title-wrap {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .hud-video-title {
+      color: #FFFFFF;
+      font-size: 15px;
+      font-weight: 800;
+      margin: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+    }
+
+    .hud-right-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .hud-timer-badge {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #F8FAFC;
+      font-size: 13px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    .hud-timer-badge.low-time {
+      background: rgba(185, 28, 28, 0.85);
+      border-color: #FCA5A5;
+      color: #FFFFFF;
+    }
+    .hud-timer-badge.warn-time {
+      background: rgba(180, 83, 9, 0.85);
+      border-color: #FDE68A;
+      color: #FFFFFF;
+    }
+
+    .hud-close-btn {
+      pointer-events: auto;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      background: rgba(0, 0, 0, 0.65);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    .hud-close-btn:active { transform: scale(0.92); }
+
+    /* AUTO-HIDING BOTTOM CONTROLS */
+    #playerBottomHud {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 30;
+      background: linear-gradient(to top, #000000 0%, rgba(0, 0, 0, 0.85) 55%, transparent 100%);
+      padding-top: 26px;
+      padding-bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+      padding-left: max(16px, env(safe-area-inset-left));
+      padding-right: max(16px, env(safe-area-inset-right));
+      transition: opacity 0.28s ease;
+      opacity: 1;
+    }
+    #playerBottomHud.hud-hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .controls-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .seek-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    .seek-time {
+      min-width: 42px;
+      text-align: center;
+    }
+
+    input[type="range"].player-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      background: rgba(255, 255, 255, 0.3);
+      border-radius: 999px;
+      height: 6px;
+      outline: none;
+      cursor: pointer;
+      flex: 1;
+      touch-action: pan-x !important;
+    }
+    input[type="range"].player-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #38BDF8;
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+    }
+
+    .buttons-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .ctrl-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ctrl-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.16);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-weight: 800;
+      font-size: 13px;
+    }
+    .ctrl-btn:active { transform: scale(0.92); }
+    .ctrl-btn.active {
+      background: #0EA5E9;
+      box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.8);
+    }
+    .ctrl-btn.pill {
+      width: auto;
+      padding: 0 12px;
+      border-radius: 999px;
+      gap: 3px;
+    }
+    .ctrl-btn.play-main {
+      width: 54px;
+      height: 54px;
+      background: #FFFFFF;
+      color: #0F172A;
+    }
+
+    /* ==================== MODALS (PIN, PARENT, LOCK, CONFIRM) ==================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-top: max(16px, env(safe-area-inset-top));
+      padding-bottom: max(16px, env(safe-area-inset-bottom));
+      padding-left: max(16px, env(safe-area-inset-left));
+      padding-right: max(16px, env(safe-area-inset-right));
+      overflow-y: auto;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 420px;
+      background: #FFFFFF;
+      border-radius: 26px;
+      padding: 24px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+    }
+
+    .pin-dots {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin: 18px 0;
+    }
+    .pin-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 2px solid #CBD5E1;
+      transition: all 0.12s ease;
+    }
+    .pin-dot.filled {
+      background: var(--coral);
+      border-color: var(--coral);
+      transform: scale(1.1);
+    }
+
+    .pin-pad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .pin-key {
+      height: 56px;
+      border-radius: 16px;
+      border: none;
+      background: #F1F5F9;
+      color: var(--text);
+      font-size: 22px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .pin-key:active { background: #E2E8F0; transform: scale(0.96); }
+
+    /* ==================== PARENT MODE VIEW ==================== */
+    #parentView {
+      max-width: 900px;
+      margin: 0 auto;
+      padding-top: max(16px, env(safe-area-inset-top));
+      padding-left: max(16px, env(safe-area-inset-left));
+      padding-right: max(16px, env(safe-area-inset-right));
+      padding-bottom: max(40px, env(safe-area-inset-bottom));
+    }
+
+    .parent-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .btn-primary {
+      background: var(--coral);
+      color: #FFFFFF;
+      border: none;
+      padding: 12px 18px;
+      border-radius: 14px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn-primary:active { background: var(--coral-dark); transform: scale(0.97); }
+
+    .btn-secondary {
+      background: #E2E8F0;
+      color: var(--text);
+      border: none;
+      padding: 10px 16px;
+      border-radius: 14px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn-secondary:active { background: #CBD5E1; }
+
+    .btn-danger {
+      background: #FEE2E2;
+      color: #B91C1C;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .parent-tabs {
+      display: flex;
+      gap: 8px;
+      background: #FFFFFF;
+      padding: 6px;
+      border-radius: 18px;
+      border: 2px solid var(--border);
+      margin-bottom: 18px;
+      overflow-x: auto;
+    }
+    .parent-tab-btn {
+      flex: 1;
+      min-width: 110px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .parent-tab-btn.active {
+      background: var(--text);
+      color: #FFFFFF;
+    }
+
+    .panel {
+      background: #FFFFFF;
+      border-radius: 22px;
+      padding: 20px;
+      border: 2px solid var(--border);
+      margin-bottom: 18px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+    .form-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .form-input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 2px solid #E2E8F0;
+      background: #F8FAFC;
+      color: var(--text);
+      outline: none;
+    }
+    .form-input:focus {
+      border-color: var(--sky);
+      background: #FFFFFF;
+    }
+
+    .url-row {
+      display: flex;
+      gap: 8px;
+      align-items: stretch;
+      flex-wrap: wrap;
+    }
+    .url-row .form-input { flex: 1; min-width: 180px; }
+
+    .stepper-row {
+      display: flex;
+      gap: 8px;
+      align-items: stretch;
+    }
+    .stepper-row .form-input {
+      flex: 1;
+      text-align: center;
+      font-weight: 800;
+    }
+    .stepper-btn {
+      padding: 0 14px;
+      border-radius: 14px;
+      border: 2px solid #E2E8F0;
+      background: #F8FAFC;
+      color: var(--text);
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .stepper-btn:active { background: #E2E8F0; }
+
+    .fetch-status {
+      font-size: 12px;
+      font-weight: 700;
+      margin-top: 6px;
+      min-height: 18px;
+      color: var(--muted);
+    }
+    .fetch-status.ok { color: #059669; }
+    .fetch-status.err { color: #DC2626; }
+    .fetch-status.loading { color: #0284C7; }
+
+    .manage-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px;
+      border-radius: 16px;
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      margin-bottom: 10px;
+    }
+    .manage-thumb {
+      width: 96px;
+      aspect-ratio: 16 / 9;
+      border-radius: 10px;
+      object-fit: cover;
+      background: #CBD5E1;
+      flex-shrink: 0;
+    }
+    .manage-info {
+      flex: 1;
+      min-width: 0;
+    }
+    .manage-title {
+      font-size: 14px;
+      font-weight: 800;
+      margin: 0 0 4px 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .manage-meta {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin: 0;
+    }
+    .manage-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .icon-sm-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid #CBD5E1;
+      background: #FFFFFF;
+      color: var(--text);
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .preset-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(84px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .preset-btn {
+      padding: 12px 8px;
+      border-radius: 14px;
+      border: 2px solid #E0F2FE;
+      background: #F0F9FF;
+      color: #0369A1;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .preset-btn:active { background: #BAE6FD; }
+
+    /* TIME UP OVERLAY */
+    #timeUpOverlay {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      background: linear-gradient(160deg, #1E1B4B 0%, #312E81 100%);
+      color: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+    }
+
+    /* TOAST */
+    #toast {
+      position: fixed;
+      bottom: max(24px, env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 100000;
+      padding: 12px 20px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 800;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      background: #0F172A;
+      color: #FFFFFF;
+      max-width: 90vw;
+      text-align: center;
+    }
+    #toast.error { background: #DC2626; }
+    #toast.success { background: #059669; }
+
+    @media (max-width: 600px) {
+      .manage-item { flex-direction: column; align-items: stretch; }
+      .manage-thumb { width: 100%; }
+      .manage-actions { justify-content: flex-end; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== KID VIEW ==================== -->
+  <div id="kidView">
+    <header class="app-header">
+      <div class="header-inner">
+        <div class="brand">
+          <div class="brand-icon">📺</div>
+          <h1 class="brand-title">Kênh Bé Xem <span class="v-badge">v6</span></h1>
+        </div>
+        <div class="header-actions">
+          <div id="kidTimerBadge" class="timer-pill hidden">
+            <span>⏳</span>
+            <span id="kidTimerDisplay">00:00</span>
+          </div>
+          <button type="button" class="btn-parent-lock" onclick="openPinModal('parent')" aria-label="Chế độ Bố Mẹ" title="Chế độ Bố Mẹ">🔒</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="kid-main">
+      <!-- Channel Filter Tabs -->
+      <div id="channelTabs" class="channel-tabs"></div>
+
+      <!-- Video Cards Grid -->
+      <div id="videoGrid" class="video-grid"></div>
+
+      <!-- Empty State -->
+      <div id="kidEmptyState" class="empty-state hidden">
+        <div style="font-size: 48px; margin-bottom: 10px;">🎬</div>
+        <h2 style="margin: 0 0 6px 0; color: var(--text);">Chưa có video nào</h2>
+        <p style="margin: 0; font-size: 14px;">Bố mẹ nhấn biểu tượng 🔒 ở góc trên để thêm video cho bé nhé!</p>
+      </div>
+    </main>
+  </div>
+
+  <!-- ==================== EDGE-TO-EDGE FULLSCREEN PLAYER ==================== -->
+  <div id="playerModal" class="hidden">
+    <div id="playerBlackBackdrop"></div>
+    <div id="ytPlayerContainer">
+      <div id="ytPlayerMount"></div>
+    </div>
+
+    <!-- Transparent Touch Shield (blocks YouTube logo / Watch on YouTube) -->
+    <div id="touchShield" onclick="handleShieldTap()"></div>
+
+    <!-- Dark Overlay when Paused or Ended -->
+    <div id="pausedOverlay" class="hidden" onclick="togglePlayPause()">
+      <button type="button" class="big-play-btn" onclick="event.stopPropagation(); togglePlayPause();" aria-label="Phát tiếp">
+        <svg width="46" height="46" fill="currentColor" viewBox="0 0 24 24" style="margin-left: 4px;">
+          <path d="M8 5v14l11-7z"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- PERSISTENT TOP HUD (ALWAYS VISIBLE WHILE PLAYING) -->
+    <div id="persistentTopHud">
+      <div class="hud-title-wrap">
+        <p id="hudVideoTitle" class="hud-video-title">Đang tải video...</p>
+      </div>
+      <div class="hud-right-group">
+        <div id="hudTimerBadge" class="hud-timer-badge">
+          <span>⏳</span>
+          <span id="hudTimerText">Không giới hạn</span>
+        </div>
+        <button id="hudCloseBtn" type="button" class="hud-close-btn" onclick="closePlayer()" aria-label="Đóng trình phát">
+          <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- AUTO-HIDING BOTTOM CONTROLS -->
+    <div id="playerBottomHud" onclick="event.stopPropagation(); resetHudAutoHide();">
+      <div class="controls-inner">
+        <!-- Seek Bar -->
+        <div class="seek-row">
+          <span id="seekCurrentTime" class="seek-time">00:00</span>
+          <input id="seekSlider" type="range" min="0" max="100" value="0" step="0.5" class="player-slider"
+                 oninput="handleSeekInput(this.value)" onchange="handleSeekCommit(this.value)"
+                 ontouchstart="event.stopPropagation()" onmousedown="event.stopPropagation()" aria-label="Thanh tua video" />
+          <span id="seekDurationTime" class="seek-time">00:00</span>
+        </div>
+
+        <!-- Transport & Volume Controls -->
+        <div class="buttons-row">
+          <!-- Loop -->
+          <div class="ctrl-group">
+            <button id="loopBtn" type="button" class="ctrl-btn" onclick="toggleLoop()" aria-label="Lặp lại" title="Lặp lại">
+              <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 12c0-1.232-.046-2.453-.138-3.662a4.006 4.006 0 00-3.7-3.7 48.678 48.678 0 00-7.324 0 4.006 4.006 0 00-3.7 3.7c-.017.22-.032.441-.046.662M19.5 12l3-3m-3 3l-3-3m-12 3c0 1.232.046 2.453.138 3.662a4.006 4.006 0 003.7 3.7 48.656 48.656 0 007.324 0 4.006 4.006 0 003.7-3.7c.017-.22.032-.441.046-.662M4.5 12l3 3m-3-3l-3 3"/>
+              </svg>
+            </button>
+          </div>
+
+          <!-- Prev, -10s, Play/Pause, +10s, Next -->
+          <div class="ctrl-group">
+            <button type="button" class="ctrl-btn" onclick="prevVideo()" aria-label="Video trước">
+              <svg width="22" height="22" fill="currentColor" viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+            </button>
+            <button type="button" class="ctrl-btn pill" onclick="skipBy(-10)" aria-label="Tua lùi 10 giây">↺ 10s</button>
+            <button type="button" class="ctrl-btn play-main" onclick="togglePlayPause()" aria-label="Phát / Tạm dừng">
+              <svg id="playPauseIcon" width="26" height="26" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+            </button>
+            <button type="button" class="ctrl-btn pill" onclick="skipBy(10)" aria-label="Tua tới 10 giây">10s ↻</button>
+            <button type="button" class="ctrl-btn" onclick="nextVideo()" aria-label="Video tiếp theo">
+              <svg width="22" height="22" fill="currentColor" viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+            </button>
+          </div>
+
+          <!-- Mute / Unmute Only (No Volume Slider) -->
+          <div class="ctrl-group">
+            <button id="muteBtn" type="button" class="ctrl-btn" onclick="toggleMute()" aria-label="Bật / Tắt tiếng" title="Bật / Tắt tiếng">
+              <svg id="volumeIcon" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19.114 5.636a9 9 0 010 12.728M16.463 8.288a5.25 5.25 0 010 7.424M6.75 8.25l4.72-4.72a.75.75 0 011.28.53v15.88a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75z"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PARENT MODE VIEW (NORMAL DOCUMENT FLOW) ==================== -->
+  <div id="parentView" class="hidden">
+    <div class="parent-topbar">
+      <div>
+        <h2 style="margin: 0; font-size: 22px; font-weight: 900;">⚙️ Quản lý Bố Mẹ</h2>
+        <p style="margin: 2px 0 0 0; font-size: 13px; color: var(--muted);">Phiên bản v6 • Lưu cục bộ trên thiết bị</p>
+      </div>
+      <button type="button" class="btn-primary" onclick="exitParentMode()">✕ Xong (Về Bé Xem)</button>
+    </div>
+
+    <div class="parent-tabs">
+      <button id="ptab-videos" type="button" class="parent-tab-btn active" onclick="switchParentTab('videos')">🎬 Video & Kênh</button>
+      <button id="ptab-timer" type="button" class="parent-tab-btn" onclick="switchParentTab('timer')">⏳ Hẹn giờ xem</button>
+      <button id="ptab-settings" type="button" class="parent-tab-btn" onclick="switchParentTab('settings')">🔐 PIN & Sao lưu</button>
+    </div>
+
+    <!-- TAB 1: VIDEOS -->
+    <div id="psec-videos">
+      <div class="panel">
+        <h3 id="formHeading" style="margin: 0 0 14px 0; font-size: 17px;">➕ Thêm Video hoặc Playlist YouTube</h3>
+        <form id="videoForm" onsubmit="handleSaveVideo(event)">
+          <input type="hidden" id="editItemId" value="" />
+
+          <div class="form-group">
+            <label class="form-label" for="ytUrlInput">Link YouTube (Video, Shorts, hoặc Playlist)</label>
+            <div class="url-row">
+              <input id="ytUrlInput" type="url" inputmode="url" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
+                     class="form-input" placeholder="Dán link YouTube vào đây..."
+                     oninput="handleUrlInputDebounced()" onpaste="handleUrlInputDebounced()" onchange="handleUrlInputDebounced()" required />
+              <button type="button" class="btn-secondary" onclick="pasteUrlFromClipboard()">📋 Dán link</button>
+              <button type="button" class="btn-secondary" onclick="fetchMetadataNow()">🔍 Lấy tên gốc</button>
+            </div>
+            <div id="fetchStatus" class="fetch-status">Dán link để tự động lấy tên video gốc và tên kênh.</div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="titleInput">Tên video (tự điền tên gốc, có thể sửa)</label>
+            <input id="titleInput" type="text" class="form-input" placeholder="Ví dụ: Baby Shark Dance" required />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="channelInput">Tên kênh / Channel (tự tạo tab lọc cho bé)</label>
+            <input id="channelInput" type="text" class="form-input" placeholder="Ví dụ: Pinkfong Baby Shark" required />
+          </div>
+
+          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <button type="submit" class="btn-primary">💾 Lưu vào danh sách</button>
+            <button id="cancelEditBtn" type="button" class="btn-secondary hidden" onclick="resetVideoForm()">Hủy sửa</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="panel">
+        <h3 style="margin: 0 0 14px 0; font-size: 17px;">📋 Danh sách đã duyệt (<span id="approvedCount">0</span>)</h3>
+        <div id="parentVideoList"></div>
+      </div>
+    </div>
+
+    <!-- TAB 2: TIMER -->
+    <div id="psec-timer" class="hidden">
+      <div class="panel" style="text-align: center;">
+        <div style="font-size: 46px; font-weight: 900; font-variant-numeric: tabular-nums; margin-bottom: 6px;" id="parentTimerDisplay">00:00</div>
+        <p id="timerStatusText" style="margin: 0 0 20px 0; font-size: 14px; font-weight: 700; color: var(--muted);">Chưa kích hoạt hẹn giờ (xem tự do)</p>
+
+        <div class="preset-grid">
+          <button type="button" class="preset-btn" onclick="resetTimer()">Tắt</button>
+          <button type="button" class="preset-btn" onclick="setTimerMinutes(15)">15p</button>
+          <button type="button" class="preset-btn" onclick="setTimerMinutes(20)">20p</button>
+          <button type="button" class="preset-btn" onclick="setTimerMinutes(30)">30p</button>
+          <button type="button" class="preset-btn" onclick="setTimerMinutes(45)">45p</button>
+          <button type="button" class="preset-btn" onclick="setTimerMinutes(60)">60p</button>
+        </div>
+
+        <div class="form-group" style="max-width: 360px; margin: 0 auto 18px auto; text-align: left;">
+          <label class="form-label" for="customTimerInput">Hoặc nhập / tăng giảm số phút (1 - 240)</label>
+          <div class="stepper-row">
+            <button type="button" class="stepper-btn" onclick="stepTimerMinutes(-5)">-5p</button>
+            <input id="customTimerInput" type="number" inputmode="numeric" pattern="[0-9]*" min="1" max="240" class="form-input" placeholder="Phút..." />
+            <button type="button" class="stepper-btn" onclick="stepTimerMinutes(5)">+5p</button>
+            <button type="button" class="btn-primary" onclick="applyCustomTimer()">Đặt</button>
+          </div>
+        </div>
+
+        <div style="display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;">
+          <button id="timerStartPauseBtn" type="button" class="btn-primary" onclick="toggleTimer()">▶️ Bắt đầu</button>
+          <button type="button" class="btn-secondary" onclick="resetTimer()">⏹️ Tắt hẹn giờ (Xem tự do)</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: SETTINGS & BACKUP -->
+    <div id="psec-settings" class="hidden">
+      <div class="panel">
+        <h3 style="margin: 0 0 14px 0; font-size: 17px;">🔑 Đổi mã PIN Bố Mẹ (4 chữ số)</h3>
+        <form onsubmit="handleChangePin(event)" style="max-width: 320px;">
+          <div class="form-group">
+            <label class="form-label" for="newPinInput">Mã PIN mới</label>
+            <input id="newPinInput" type="number" inputmode="numeric" pattern="[0-9]*" maxlength="4" class="form-input" placeholder="Nhập 4 số..." required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="confirmPinInput">Nhập lại mã PIN mới</label>
+            <input id="confirmPinInput" type="number" inputmode="numeric" pattern="[0-9]*" maxlength="4" class="form-input" placeholder="Xác nhận 4 số..." required />
+          </div>
+          <button type="submit" class="btn-primary">Cập nhật mã PIN</button>
+        </form>
+      </div>
+
+      <div class="panel">
+        <h3 style="margin: 0 0 10px 0; font-size: 17px;">📦 Sao lưu & Khôi phục dữ liệu</h3>
+        <p style="margin: 0 0 14px 0; font-size: 13px; color: var(--muted);">Xuất file <code>.json</code> để chuyển danh sách video giữa iPhone và iPad.</p>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <button type="button" class="btn-primary" onclick="exportData()">⬇️ Xuất file sao lưu (.json)</button>
+          <label class="btn-secondary" style="display: inline-flex; align-items: center; cursor: pointer;">
+            ⬆️ Nhập file (.json)
+            <input type="file" accept=".json,application/json" onchange="importData(event)" class="hidden" />
+          </label>
+          <button type="button" class="btn-danger" onclick="confirmResetDefaults()">🔄 Khôi phục mẫu</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PIN MODAL ==================== -->
+  <div id="pinModal" class="modal-backdrop hidden" onclick="closePinModal()">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <h3 id="pinModalTitle" style="margin: 0; text-align: center; font-size: 20px;">Nhập mã PIN Bố Mẹ</h3>
+      <p style="margin: 4px 0 0 0; text-align: center; font-size: 13px; color: var(--muted);">Mặc định: 1234</p>
+      <div id="pinDots" class="pin-dots">
+        <span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span>
+      </div>
+      <div id="pinError" style="text-align: center; color: #DC2626; font-size: 13px; font-weight: 700; min-height: 20px; margin-bottom: 10px;"></div>
+      <div class="pin-pad">
+        <button type="button" class="pin-key" onclick="pinInput('1')">1</button>
+        <button type="button" class="pin-key" onclick="pinInput('2')">2</button>
+        <button type="button" class="pin-key" onclick="pinInput('3')">3</button>
+        <button type="button" class="pin-key" onclick="pinInput('4')">4</button>
+        <button type="button" class="pin-key" onclick="pinInput('5')">5</button>
+        <button type="button" class="pin-key" onclick="pinInput('6')">6</button>
+        <button type="button" class="pin-key" onclick="pinInput('7')">7</button>
+        <button type="button" class="pin-key" onclick="pinInput('8')">8</button>
+        <button type="button" class="pin-key" onclick="pinInput('9')">9</button>
+        <button type="button" class="pin-key" style="font-size: 15px;" onclick="closePinModal()">Hủy</button>
+        <button type="button" class="pin-key" onclick="pinInput('0')">0</button>
+        <button type="button" class="pin-key" onclick="pinBackspace()">⌫</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TIME UP LOCK OVERLAY ==================== -->
+  <div id="timeUpOverlay" class="hidden">
+    <div style="font-size: 64px; margin-bottom: 12px;">🌙</div>
+    <h2 style="margin: 0 0 8px 0; font-size: 28px; font-weight: 900;">Hết giờ xem rồi bé ơi!</h2>
+    <p style="margin: 0 0 28px 0; font-size: 16px; color: #C7D2FE; max-width: 360px;">Mình nghỉ mắt một chút nhé. Nếu cần xem thêm, nhờ Bố Mẹ mở khóa nha!</p>
+    <button type="button" class="btn-primary" style="padding: 14px 28px; font-size: 16px;" onclick="openPinModal('unlock')">🔒 Bố Mẹ mở khóa</button>
+  </div>
+
+  <!-- ==================== CONFIRM MODAL ==================== -->
+  <div id="confirmModal" class="modal-backdrop hidden" onclick="closeConfirmModal()">
+    <div class="modal-card" onclick="event.stopPropagation()" style="max-width: 360px; text-align: center;">
+      <h3 style="margin: 0 0 10px 0;">Xác nhận</h3>
+      <p id="confirmMessage" style="margin: 0 0 20px 0; font-size: 15px; color: var(--muted);"></p>
+      <div style="display: flex; justify-content: center; gap: 10px;">
+        <button type="button" class="btn-secondary" onclick="closeConfirmModal()">Hủy</button>
+        <button id="confirmOkBtn" type="button" class="btn-primary">Đồng ý</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST ==================== -->
+  <div id="toast" class="hidden"></div>
+
+  <script>
+    // ==================== STATE & STORAGE ====================
+    const STORAGE_KEY = 'kenh_be_xem_data_v1';
+    const LEGACY_KEYS = ['kenh_be_xem_v5_state', 'safetube_kids_data', 'kenhBeXemData'];
+
+    const DEFAULT_STATE = {
+      pin: '1234',
+      videos: [
+        {
+          id: 'sample-1',
+          type: 'video',
+          ytId: 'XqZsoesa55w',
+          title: 'Baby Shark Dance | #babyshark Most Viewed Video | Animal Songs | PINKFONG Songs for Children',
+          channel: 'Baby Shark - Pinkfong Kids’ Songs & Stories'
+        },
+        {
+          id: 'sample-2',
+          type: 'video',
+          ytId: 'e_04ZrNroTo',
+          title: 'Wheels on the Bus | @CoComelon Nursery Rhymes & Kids Songs',
+          channel: 'Cocomelon - Nursery Rhymes'
+        },
+        {
+          id: 'sample-3',
+          type: 'video',
+          ytId: 'WRVsOCh907o',
+          title: 'Bath Song | @CoComelon Nursery Rhymes & Kids Songs',
+          channel: 'Cocomelon - Nursery Rhymes'
+        }
+      ],
+      timer: {
+        remainingSeconds: 0,
+        isRunning: false,
+        isLocked: false
+      }
+    };
+
+    function cloneObj(obj) {
+      return JSON.parse(JSON.stringify(obj));
+    }
+
+    function loadState() {
+      try {
+        let raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          for (let i = 0; i < LEGACY_KEYS.length; i++) {
+            const oldRaw = localStorage.getItem(LEGACY_KEYS[i]);
+            if (oldRaw) {
+              raw = oldRaw;
+              localStorage.setItem(STORAGE_KEY, oldRaw);
+              break;
+            }
+          }
+        }
+        if (!raw) return cloneObj(DEFAULT_STATE);
+        const parsed = JSON.parse(raw);
+        return {
+          pin: parsed.pin || '1234',
+          videos: Array.isArray(parsed.videos) ? parsed.videos : cloneObj(DEFAULT_STATE.videos),
+          timer: parsed.timer || { remainingSeconds: 0, isRunning: false, isLocked: false }
+        };
+      } catch (e) {
+        return cloneObj(DEFAULT_STATE);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    let state = loadState();
+    let activeChannel = 'all';
+    let enteredPin = '';
+    let pinPurpose = 'parent';
+    let timerInterval = null;
+    let confirmCallback = null;
+
+    // ==================== YOUTUBE URL PARSER & METADATA AUTO-FETCH ====================
+    function parseYouTubeUrl(url) {
+      if (!url) return null;
+      const trimmed = url.trim();
+      const listMatch = trimmed.match(/[?&]list=([a-zA-Z0-9_-]+)/);
+      if (listMatch) {
+        return { type: 'playlist', ytId: listMatch[1] };
+      }
+      const patterns = [
+        /(?:youtube\.com\/watch\?.*v=|youtu\.be\/|youtube\.com\/shorts\/|youtube\.com\/embed\/)([a-zA-Z0-9_-]{11})/,
+        /^([a-zA-Z0-9_-]{11})$/
+      ];
+      for (let i = 0; i < patterns.length; i++) {
+        const m = trimmed.match(patterns[i]);
+        if (m) return { type: 'video', ytId: m[1] };
+      }
+      return null;
+    }
+
+    function getThumbUrl(item) {
+      if (item.type === 'playlist') {
+        return 'https://placehold.co/480x270/4F46E5/FFFFFF?text=PLAYLIST';
+      }
+      return 'https://i.ytimg.com/vi/' + item.ytId + '/hqdefault.jpg';
+    }
+
+    async function pasteUrlFromClipboard() {
+      try {
+        if (!navigator.clipboard || !navigator.clipboard.readText) {
+          showToast('Trình duyệt không hỗ trợ dán nhanh. Bố mẹ chạm giữ ô nhập để Dán nhé!', 'error');
+          return;
+        }
+        const text = await navigator.clipboard.readText();
+        if (!text || !text.trim()) {
+          showToast('Bộ nhớ tạm đang trống!', 'error');
+          return;
+        }
+        document.getElementById('ytUrlInput').value = text.trim();
+        fetchMetadataNow();
+      } catch (err) {
+        showToast('Không có quyền đọc bộ nhớ tạm. Bố mẹ chạm giữ ô nhập để Dán nhé!', 'error');
+      }
+    }
+
+    let fetchDebounce = null;
+    function handleUrlInputDebounced() {
+      clearTimeout(fetchDebounce);
+      const val = document.getElementById('ytUrlInput').value;
+      const parsed = parseYouTubeUrl(val);
+      const statusEl = document.getElementById('fetchStatus');
+      if (!parsed) {
+        statusEl.textContent = 'Dán link YouTube hợp lệ để tự động lấy tên gốc & tên kênh.';
+        statusEl.className = 'fetch-status';
+        return;
+      }
+      statusEl.textContent = 'Đang lấy tên gốc & kênh...';
+      statusEl.className = 'fetch-status loading';
+      fetchDebounce = setTimeout(() => fetchMetadataNow(), 450);
+    }
+
+    async function fetchMetadataNow() {
+      const val = document.getElementById('ytUrlInput').value;
+      const parsed = parseYouTubeUrl(val);
+      const statusEl = document.getElementById('fetchStatus');
+      if (!parsed) {
+        statusEl.textContent = 'Link YouTube chưa hợp lệ.';
+        statusEl.className = 'fetch-status err';
+        return;
+      }
+
+      statusEl.textContent = 'Đang lấy tên gốc & kênh...';
+      statusEl.className = 'fetch-status loading';
+
+      const targetUrl = parsed.type === 'playlist'
+        ? 'https://www.youtube.com/playlist?list=' + encodeURIComponent(parsed.ytId)
+        : 'https://www.youtube.com/watch?v=' + encodeURIComponent(parsed.ytId);
+
+      try {
+        let data = null;
+        // Primary: noembed.com (CORS-friendly)
+        try {
+          const res1 = await fetch('https://noembed.com/embed?url=' + encodeURIComponent(targetUrl));
+          if (res1.ok) {
+            const j1 = await res1.json();
+            if (j1 && j1.title && !j1.error) data = j1;
+          }
+        } catch (e) {}
+
+        // Fallback: YouTube oEmbed
+        if (!data) {
+          const res2 = await fetch('https://www.youtube.com/oembed?url=' + encodeURIComponent(targetUrl) + '&format=json');
+          if (res2.ok) {
+            const j2 = await res2.json();
+            if (j2 && j2.title) data = j2;
+          }
+        }
+
+        if (data) {
+          document.getElementById('titleInput').value = data.title || '';
+          document.getElementById('channelInput').value = data.author_name || 'YouTube';
+          statusEl.textContent = '✓ Đã tự điền tên gốc & kênh';
+          statusEl.className = 'fetch-status ok';
+        } else {
+          statusEl.textContent = 'Không lấy được tự động (có thể do Playlist riêng tư), bố mẹ nhập tay giúp nhé.';
+          statusEl.className = 'fetch-status err';
+        }
+      } catch (err) {
+        statusEl.textContent = 'Không thể kết nối lấy tên gốc, bố mẹ có thể tự nhập tay.';
+        statusEl.className = 'fetch-status err';
+      }
+    }
+
+    // ==================== KID VIEW RENDERING ====================
+    function getUniqueChannels() {
+      const set = [];
+      state.videos.forEach(v => {
+        const ch = (v.channel || 'Khác').trim();
+        if (ch && set.indexOf(ch) === -1) set.push(ch);
+      });
+      return set;
+    }
+
+    function getFilteredVideos() {
+      if (activeChannel === 'all') return state.videos;
+      return state.videos.filter(v => (v.channel || 'Khác').trim() === activeChannel);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function renderKidView() {
+      const channels = getUniqueChannels();
+      if (activeChannel !== 'all' && channels.indexOf(activeChannel) === -1) {
+        activeChannel = 'all';
+      }
+
+      // Render Channel Tabs
+      const tabsEl = document.getElementById('channelTabs');
+      tabsEl.innerHTML = '';
+
+      const allBtn = document.createElement('button');
+      allBtn.type = 'button';
+      allBtn.className = 'channel-tab' + (activeChannel === 'all' ? ' active' : '');
+      allBtn.textContent = '🌈 Tất cả (' + state.videos.length + ')';
+      allBtn.onclick = () => { activeChannel = 'all'; renderKidView(); };
+      tabsEl.appendChild(allBtn);
+
+      channels.forEach(ch => {
+        const count = state.videos.filter(v => (v.channel || 'Khác').trim() === ch).length;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'channel-tab' + (activeChannel === ch ? ' active' : '');
+        btn.textContent = '📺 ' + ch + ' (' + count + ')';
+        btn.onclick = () => { activeChannel = ch; renderKidView(); };
+        tabsEl.appendChild(btn);
+      });
+
+      // Render Video Grid
+      const grid = document.getElementById('videoGrid');
+      const empty = document.getElementById('kidEmptyState');
+      const filtered = getFilteredVideos();
+      grid.innerHTML = '';
+
+      if (filtered.length === 0) {
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+
+      filtered.forEach(item => {
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'video-card';
+        card.onclick = () => openPlayer(item);
+        card.innerHTML =
+          '<div class="thumb-wrap">' +
+            '<img src="' + getThumbUrl(item) + '" alt="' + escapeHtml(item.title) + '" onerror="this.src=\'https://placehold.co/480x270/FF6B6B/FFFFFF?text=VIDEO\'" />' +
+            (item.type === 'playlist' ? '<span class="playlist-tag">📑 PLAYLIST</span>' : '') +
+            '<div class="thumb-play"><div class="thumb-play-circle">' +
+              '<svg width="30" height="30" fill="currentColor" viewBox="0 0 24 24" style="margin-left:3px;"><path d="M8 5v14l11-7z"/></svg>' +
+            '</div></div>' +
+          '</div>' +
+          '<div class="card-body">' +
+            '<h3 class="card-title">' + escapeHtml(item.title) + '</h3>' +
+            '<span class="card-channel">📺 ' + escapeHtml(item.channel || 'Kênh bé xem') + '</span>' +
+          '</div>';
+        grid.appendChild(card);
+      });
+    }
+
+    // ==================== YOUTUBE IFRAME PLAYER (EDGE-TO-EDGE) ====================
+    let ytApiReady = false;
+    let ytPlayer = null;
+    let currentPlayingItem = null;
+    let pendingOpenItem = null;
+    let isLooping = false;
+    let isScrubbing = false;
+    let isHudVisible = true;
+    let hudHideTimer = null;
+    let seekPollInterval = null;
+
+    (function loadYouTubeApi() {
+      try {
+        if (window.YT && window.YT.Player) {
+          ytApiReady = true;
+          return;
+        }
+        const tag = document.createElement('script');
+        tag.src = 'https://www.youtube.com/iframe_api';
+        document.head.appendChild(tag);
+      } catch (e) {}
+    })();
+
+    window.onYouTubeIframeAPIReady = function () {
+      ytApiReady = true;
+      if (pendingOpenItem) {
+        const item = pendingOpenItem;
+        pendingOpenItem = null;
+        initOrLoadPlayer(item);
+      }
+    };
+
+    function openPlayer(item) {
+      if (state.timer.isLocked) {
+        showTimeUpOverlay();
+        return;
+      }
+      currentPlayingItem = item;
+      document.documentElement.classList.add('player-open');
+      document.body.classList.add('player-open');
+      const themeMeta = document.getElementById('themeColorMeta');
+      if (themeMeta) themeMeta.setAttribute('content', '#000000');
+
+      document.getElementById('hudVideoTitle').textContent = item.title || 'Đang phát video';
+      document.getElementById('playerModal').classList.remove('hidden');
+      document.getElementById('pausedOverlay').classList.add('hidden');
+      updateVolumeIcon(false);
+
+      showBottomHud(true);
+      updateTimerUI();
+
+      if (!ytApiReady) {
+        pendingOpenItem = item;
+        return;
+      }
+      initOrLoadPlayer(item);
+    }
+
+    function initOrLoadPlayer(item) {
+      if (ytPlayer) {
+        try { ytPlayer.destroy(); } catch (e) {}
+        ytPlayer = null;
+      }
+      const container = document.getElementById('ytPlayerContainer');
+      container.innerHTML = '<div id="ytPlayerMount"></div>';
+
+      const playerVars = {
+        autoplay: 1,
+        controls: 0,
+        modestbranding: 1,
+        rel: 0,
+        fs: 0,
+        iv_load_policy: 3,
+        playsinline: 1,
+        disablekb: 1,
+        enablejsapi: 1
+      };
+
+      const config = {
+        host: 'https://www.youtube-nocookie.com',
+        width: '100%',
+        height: '100%',
+        playerVars: playerVars,
+        events: {
+          onReady: onPlayerReady,
+          onStateChange: onPlayerStateChange
+        }
+      };
+
+      if (item.type === 'playlist') {
+        config.playerVars.listType = 'playlist';
+        config.playerVars.list = item.ytId;
+      } else {
+        config.videoId = item.ytId;
+      }
+
+      ytPlayer = new YT.Player('ytPlayerMount', config);
+    }
+
+    function onPlayerReady(event) {
+      try {
+        event.target.unMute();
+        event.target.setVolume(100);
+        event.target.playVideo();
+      } catch (e) {}
+      startSeekPolling();
+      resetHudAutoHide();
+    }
+
+    function onPlayerStateChange(event) {
+      const pausedOverlay = document.getElementById('pausedOverlay');
+      if (event.data === YT.PlayerState.PLAYING) {
+        pausedOverlay.classList.add('hidden');
+        updatePlayPauseIcon(true);
+        resetHudAutoHide();
+      } else if (event.data === YT.PlayerState.PAUSED) {
+        pausedOverlay.classList.remove('hidden');
+        updatePlayPauseIcon(false);
+        showBottomHud(false);
+      } else if (event.data === YT.PlayerState.ENDED) {
+        if (isLooping) {
+          try {
+            ytPlayer.seekTo(0, true);
+            ytPlayer.playVideo();
+          } catch (e) {}
+        } else {
+          pausedOverlay.classList.remove('hidden');
+          updatePlayPauseIcon(false);
+          showBottomHud(false);
+        }
+      }
+    }
+
+    function closePlayer() {
+      pendingOpenItem = null;
+      clearTimeout(hudHideTimer);
+      clearInterval(seekPollInterval);
+      if (ytPlayer) {
+        try { ytPlayer.stopVideo(); ytPlayer.destroy(); } catch (e) {}
+        ytPlayer = null;
+      }
+      document.getElementById('ytPlayerContainer').innerHTML = '<div id="ytPlayerMount"></div>';
+      document.getElementById('pausedOverlay').classList.add('hidden');
+      document.getElementById('playerModal').classList.add('hidden');
+      document.documentElement.classList.remove('player-open');
+      document.body.classList.remove('player-open');
+      const themeMeta = document.getElementById('themeColorMeta');
+      if (themeMeta) themeMeta.setAttribute('content', '#FFF8F0');
+
+      document.getElementById('seekSlider').value = 0;
+      document.getElementById('seekCurrentTime').textContent = '00:00';
+      document.getElementById('seekDurationTime').textContent = '00:00';
+    }
+
+    function handleShieldTap() {
+      if (isHudVisible) {
+        hideBottomHud();
+      } else {
+        showBottomHud(true);
+      }
+    }
+
+    function showBottomHud(autoHide) {
+      isHudVisible = true;
+      document.getElementById('playerBottomHud').classList.remove('hud-hidden');
+      clearTimeout(hudHideTimer);
+      if (autoHide) resetHudAutoHide();
+    }
+
+    function hideBottomHud() {
+      isHudVisible = false;
+      document.getElementById('playerBottomHud').classList.add('hud-hidden');
+      clearTimeout(hudHideTimer);
+    }
+
+    function resetHudAutoHide() {
+      clearTimeout(hudHideTimer);
+      hudHideTimer = setTimeout(() => {
+        try {
+          if (ytPlayer && ytPlayer.getPlayerState && ytPlayer.getPlayerState() === YT.PlayerState.PLAYING) {
+            hideBottomHud();
+          }
+        } catch (e) {}
+      }, 3500);
+    }
+
+    function updatePlayPauseIcon(isPlaying) {
+      document.getElementById('playPauseIcon').innerHTML = isPlaying
+        ? '<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>'
+        : '<path d="M8 5v14l11-7z"/>';
+    }
+
+    function togglePlayPause() {
+      if (!ytPlayer || !ytPlayer.getPlayerState) return;
+      try {
+        if (ytPlayer.getPlayerState() === YT.PlayerState.PLAYING) {
+          ytPlayer.pauseVideo();
+        } else {
+          ytPlayer.playVideo();
+        }
+      } catch (e) {}
+    }
+
+    function skipBy(seconds) {
+      if (!ytPlayer || !ytPlayer.getCurrentTime) return;
+      try {
+        const cur = ytPlayer.getCurrentTime() || 0;
+        const dur = ytPlayer.getDuration() || 0;
+        const target = Math.max(0, Math.min(dur || cur + seconds, cur + seconds));
+        ytPlayer.seekTo(target, true);
+        updateSeekUI(target, dur);
+        resetHudAutoHide();
+      } catch (e) {}
+    }
+
+    function nextVideo() {
+      if (!currentPlayingItem) return;
+      if (currentPlayingItem.type === 'playlist' && ytPlayer && ytPlayer.nextVideo) {
+        try { ytPlayer.nextVideo(); resetHudAutoHide(); return; } catch (e) {}
+      }
+      const list = getFilteredVideos();
+      if (list.length <= 1) return;
+      const idx = list.findIndex(v => v.id === currentPlayingItem.id);
+      openPlayer(list[(idx + 1) % list.length]);
+    }
+
+    function prevVideo() {
+      if (!currentPlayingItem) return;
+      if (currentPlayingItem.type === 'playlist' && ytPlayer && ytPlayer.previousVideo) {
+        try { ytPlayer.previousVideo(); resetHudAutoHide(); return; } catch (e) {}
+      }
+      const list = getFilteredVideos();
+      if (list.length <= 1) return;
+      const idx = list.findIndex(v => v.id === currentPlayingItem.id);
+      openPlayer(list[(idx - 1 + list.length) % list.length]);
+    }
+
+    function toggleLoop() {
+      isLooping = !isLooping;
+      document.getElementById('loopBtn').classList.toggle('active', isLooping);
+      resetHudAutoHide();
+    }
+
+    function updateVolumeIcon(muted) {
+      const icon = document.getElementById('volumeIcon');
+      const btn = document.getElementById('muteBtn');
+      if (btn) btn.classList.toggle('active', !!muted);
+      if (muted) {
+        icon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" d="M17.25 9.75L19.5 12m0 0l2.25 2.25M19.5 12l2.25-2.25M19.5 12l-2.25 2.25m-10.5-6l4.72-4.72a.75.75 0 011.28.53v15.88a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75z"/>';
+      } else {
+        icon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" d="M19.114 5.636a9 9 0 010 12.728M16.463 8.288a5.25 5.25 0 010 7.424M6.75 8.25l4.72-4.72a.75.75 0 011.28.53v15.88a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75z"/>';
+      }
+    }
+
+    function toggleMute() {
+      if (!ytPlayer || !ytPlayer.isMuted) return;
+      try {
+        if (ytPlayer.isMuted()) {
+          ytPlayer.unMute();
+          updateVolumeIcon(false);
+        } else {
+          ytPlayer.mute();
+          updateVolumeIcon(true);
+        }
+        resetHudAutoHide();
+      } catch (e) {}
+    }
+
+    function startSeekPolling() {
+      clearInterval(seekPollInterval);
+      seekPollInterval = setInterval(() => {
+        if (isScrubbing || !ytPlayer || !ytPlayer.getCurrentTime) return;
+        try {
+          const cur = ytPlayer.getCurrentTime() || 0;
+          const dur = ytPlayer.getDuration() || 0;
+          if (dur > 0) updateSeekUI(cur, dur);
+        } catch (e) {}
+      }, 500);
+    }
+
+    function updateSeekUI(cur, dur) {
+      const slider = document.getElementById('seekSlider');
+      slider.max = dur;
+      slider.value = cur;
+      document.getElementById('seekCurrentTime').textContent = formatTime(cur);
+      document.getElementById('seekDurationTime').textContent = formatTime(dur);
+    }
+
+    function handleSeekInput(val) {
+      isScrubbing = true;
+      document.getElementById('seekCurrentTime').textContent = formatTime(parseFloat(val));
+      resetHudAutoHide();
+    }
+
+    function handleSeekCommit(val) {
+      isScrubbing = false;
+      if (ytPlayer && ytPlayer.seekTo) {
+        try { ytPlayer.seekTo(parseFloat(val), true); } catch (e) {}
+      }
+      resetHudAutoHide();
+    }
+
+    // ==================== PIN MODAL ====================
+    function openPinModal(purpose) {
+      pinPurpose = purpose;
+      enteredPin = '';
+      document.getElementById('pinError').textContent = '';
+      document.getElementById('pinModalTitle').textContent = purpose === 'unlock' ? 'Bố Mẹ mở khóa' : 'Nhập mã PIN Bố Mẹ';
+      updatePinDots();
+      document.getElementById('pinModal').classList.remove('hidden');
+    }
+
+    function closePinModal() {
+      document.getElementById('pinModal').classList.add('hidden');
+      enteredPin = '';
+    }
+
+    function updatePinDots() {
+      const dots = document.querySelectorAll('#pinDots .pin-dot');
+      dots.forEach((dot, i) => dot.classList.toggle('filled', i < enteredPin.length));
+    }
+
+    function pinInput(digit) {
+      if (enteredPin.length >= 4) return;
+      enteredPin += digit;
+      document.getElementById('pinError').textContent = '';
+      updatePinDots();
+
+      if (enteredPin.length === 4) {
+        setTimeout(() => {
+          if (enteredPin === state.pin) {
+            closePinModal();
+            if (pinPurpose === 'unlock') {
+              state.timer.isLocked = false;
+              state.timer.isRunning = false;
+              saveState();
+              document.getElementById('timeUpOverlay').classList.add('hidden');
+              enterParentMode();
+              switchParentTab('timer');
+              showToast('Đã mở khóa! Bố mẹ có thể thêm giờ mới.', 'success');
+            } else {
+              enterParentMode();
+            }
+          } else {
+            document.getElementById('pinError').textContent = 'Mã PIN chưa đúng!';
+            enteredPin = '';
+            updatePinDots();
+          }
+        }, 120);
+      }
+    }
+
+    function pinBackspace() {
+      enteredPin = enteredPin.slice(0, -1);
+      updatePinDots();
+    }
+
+    // ==================== PARENT MODE ====================
+    function enterParentMode() {
+      closePlayer();
+      document.getElementById('kidView').classList.add('hidden');
+      document.getElementById('parentView').classList.remove('hidden');
+      renderParentVideoList();
+      updateTimerUI();
+    }
+
+    function exitParentMode() {
+      document.getElementById('parentView').classList.add('hidden');
+      document.getElementById('kidView').classList.remove('hidden');
+      renderKidView();
+      updateTimerUI();
+    }
+
+    function switchParentTab(tab) {
+      ['videos', 'timer', 'settings'].forEach(t => {
+        document.getElementById('psec-' + t).classList.toggle('hidden', t !== tab);
+        document.getElementById('ptab-' + t).classList.toggle('active', t === tab);
+      });
+    }
+
+    function renderParentVideoList() {
+      document.getElementById('approvedCount').textContent = state.videos.length;
+      const list = document.getElementById('parentVideoList');
+      list.innerHTML = '';
+
+      if (state.videos.length === 0) {
+        list.innerHTML = '<p style="text-align:center;color:var(--muted);font-size:14px;">Chưa có video nào.</p>';
+        return;
+      }
+
+      state.videos.forEach((item, index) => {
+        const row = document.createElement('div');
+        row.className = 'manage-item';
+        row.innerHTML =
+          '<img class="manage-thumb" src="' + getThumbUrl(item) + '" alt="" onerror="this.src=\'https://placehold.co/320x180/FF6B6B/FFFFFF?text=VIDEO\'" />' +
+          '<div class="manage-info">' +
+            '<p class="manage-title">' + escapeHtml(item.title) + '</p>' +
+            '<p class="manage-meta">📺 ' + escapeHtml(item.channel || 'Khác') + ' • ' + (item.type === 'playlist' ? 'Playlist' : 'Video') + '</p>' +
+          '</div>' +
+          '<div class="manage-actions">' +
+            '<button type="button" class="icon-sm-btn" onclick="moveVideo(' + index + ', -1)" ' + (index === 0 ? 'disabled' : '') + '>▲</button>' +
+            '<button type="button" class="icon-sm-btn" onclick="moveVideo(' + index + ', 1)" ' + (index === state.videos.length - 1 ? 'disabled' : '') + '>▼</button>' +
+            '<button type="button" class="btn-secondary" style="padding:8px 12px;font-size:13px;" onclick="editVideo(\'' + item.id + '\')">Sửa</button>' +
+            '<button type="button" class="btn-danger" onclick="deleteVideo(\'' + item.id + '\')">Xóa</button>' +
+          '</div>';
+        list.appendChild(row);
+      });
+    }
+
+    function handleSaveVideo(e) {
+      e.preventDefault();
+      const url = document.getElementById('ytUrlInput').value;
+      const parsed = parseYouTubeUrl(url);
+      if (!parsed) {
+        showToast('Đường dẫn YouTube không hợp lệ!', 'error');
+        return;
+      }
+      const editId = document.getElementById('editItemId').value;
+      const title = document.getElementById('titleInput').value.trim();
+      const channel = document.getElementById('channelInput').value.trim() || 'YouTube';
+
+      if (editId) {
+        const idx = state.videos.findIndex(v => v.id === editId);
+        if (idx !== -1) {
+          state.videos[idx] = { ...state.videos[idx], type: parsed.type, ytId: parsed.ytId, title, channel };
+          showToast('Đã cập nhật video!', 'success');
+        }
+      } else {
+        state.videos.unshift({
+          id: 'vid-' + Date.now(),
+          type: parsed.type,
+          ytId: parsed.ytId,
+          title,
+          channel
+        });
+        showToast('Đã thêm video mới cho bé!', 'success');
+      }
+
+      saveState();
+      resetVideoForm();
+      renderParentVideoList();
+    }
+
+    function editVideo(id) {
+      const item = state.videos.find(v => v.id === id);
+      if (!item) return;
+      document.getElementById('editItemId').value = item.id;
+      document.getElementById('ytUrlInput').value = item.type === 'playlist'
+        ? 'https://www.youtube.com/playlist?list=' + item.ytId
+        : 'https://www.youtube.com/watch?v=' + item.ytId;
+      document.getElementById('titleInput').value = item.title;
+      document.getElementById('channelInput').value = item.channel || '';
+      document.getElementById('formHeading').textContent = '✏️ Chỉnh sửa Video';
+      document.getElementById('cancelEditBtn').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function resetVideoForm() {
+      document.getElementById('videoForm').reset();
+      document.getElementById('editItemId').value = '';
+      document.getElementById('formHeading').textContent = '➕ Thêm Video hoặc Playlist YouTube';
+      document.getElementById('cancelEditBtn').classList.add('hidden');
+      const statusEl = document.getElementById('fetchStatus');
+      statusEl.textContent = 'Dán link để tự động lấy tên video gốc và tên kênh.';
+      statusEl.className = 'fetch-status';
+    }
+
+    function moveVideo(index, dir) {
+      const target = index + dir;
+      if (target < 0 || target >= state.videos.length) return;
+      const moved = state.videos.splice(index, 1)[0];
+      state.videos.splice(target, 0, moved);
+      saveState();
+      renderParentVideoList();
+    }
+
+    function deleteVideo(id) {
+      openConfirmModal('Xóa video này khỏi Kênh Bé Xem?', () => {
+        state.videos = state.videos.filter(v => v.id !== id);
+        saveState();
+        renderParentVideoList();
+        showToast('Đã xóa video.', 'success');
+      });
+    }
+
+    // ==================== WATCH TIMER ====================
+    function formatTime(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return String(m).padStart(2, '0') + ':' + String(r).padStart(2, '0');
+    }
+
+    function setTimerMinutes(mins) {
+      state.timer.remainingSeconds = mins * 60;
+      state.timer.isLocked = false;
+      state.timer.isRunning = true;
+      saveState();
+      ensureTimerLoop();
+      updateTimerUI();
+      showToast('Đã đặt hẹn giờ ' + mins + ' phút!', 'success');
+    }
+
+    function stepTimerMinutes(delta) {
+      const input = document.getElementById('customTimerInput');
+      const current = parseInt(input.value, 10) || Math.ceil(state.timer.remainingSeconds / 60) || 15;
+      const next = Math.max(1, Math.min(240, current + delta));
+      input.value = next;
+    }
+
+    function applyCustomTimer() {
+      const mins = parseInt(document.getElementById('customTimerInput').value, 10);
+      if (!mins || mins < 1 || mins > 240) {
+        showToast('Vui lòng nhập số phút từ 1 đến 240.', 'error');
+        return;
+      }
+      setTimerMinutes(mins);
+      document.getElementById('customTimerInput').value = '';
+    }
+
+    function toggleTimer() {
+      if (state.timer.remainingSeconds <= 0) {
+        showToast('Hãy chọn số phút trước!', 'error');
+        return;
+      }
+      state.timer.isRunning = !state.timer.isRunning;
+      if (state.timer.isRunning) state.timer.isLocked = false;
+      saveState();
+      ensureTimerLoop();
+      updateTimerUI();
+    }
+
+    function resetTimer() {
+      state.timer.remainingSeconds = 0;
+      state.timer.isRunning = false;
+      state.timer.isLocked = false;
+      saveState();
+      updateTimerUI();
+      document.getElementById('timeUpOverlay').classList.add('hidden');
+      showToast('Đã tắt hẹn giờ (xem tự do).', 'success');
+    }
+
+    function ensureTimerLoop() {
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if (!state.timer.isRunning) return;
+        if (state.timer.remainingSeconds > 0) {
+          state.timer.remainingSeconds -= 1;
+          saveState();
+          updateTimerUI();
+          if (state.timer.remainingSeconds <= 0) {
+            state.timer.isRunning = false;
+            state.timer.isLocked = true;
+            saveState();
+            showTimeUpOverlay();
+          }
+        }
+      }, 1000);
+    }
+
+    function showTimeUpOverlay() {
+      closePlayer();
+      document.getElementById('timeUpOverlay').classList.remove('hidden');
+      updateTimerUI();
+    }
+
+    function updateTimerUI() {
+      const sec = state.timer.remainingSeconds;
+      const formatted = formatTime(sec);
+
+      document.getElementById('kidTimerDisplay').textContent = formatted;
+      document.getElementById('parentTimerDisplay').textContent = formatted;
+
+      const kidBadge = document.getElementById('kidTimerBadge');
+      if (sec > 0 || state.timer.isLocked) {
+        kidBadge.classList.remove('hidden');
+        kidBadge.classList.toggle('warning', sec > 0 && sec < 120);
+      } else {
+        kidBadge.classList.add('hidden');
+      }
+
+      // Persistent Player Top HUD Timer (ALWAYS visible while playing)
+      const hudTimerBadge = document.getElementById('hudTimerBadge');
+      const hudTimerText = document.getElementById('hudTimerText');
+      hudTimerBadge.classList.remove('low-time', 'warn-time');
+      if (sec > 0) {
+        hudTimerText.textContent = formatted;
+        if (sec < 60) hudTimerBadge.classList.add('low-time');
+        else if (sec < 120) hudTimerBadge.classList.add('warn-time');
+      } else if (state.timer.isLocked) {
+        hudTimerText.textContent = '00:00';
+        hudTimerBadge.classList.add('low-time');
+      } else {
+        hudTimerText.textContent = 'Không giới hạn';
+      }
+
+      const statusText = document.getElementById('timerStatusText');
+      const startBtn = document.getElementById('timerStartPauseBtn');
+      if (state.timer.isLocked) {
+        statusText.textContent = 'Đã hết giờ — màn hình đang khóa';
+        startBtn.textContent = '▶️ Bắt đầu';
+      } else if (state.timer.isRunning) {
+        statusText.textContent = 'Đang đếm ngược...';
+        startBtn.textContent = '⏸️ Tạm dừng';
+      } else if (sec > 0) {
+        statusText.textContent = 'Đang tạm dừng';
+        startBtn.textContent = '▶️ Tiếp tục';
+      } else {
+        statusText.textContent = 'Chưa kích hoạt hẹn giờ (xem tự do)';
+        startBtn.textContent = '▶️ Bắt đầu';
+      }
+    }
+
+    // ==================== PIN & BACKUP ====================
+    function handleChangePin(e) {
+      e.preventDefault();
+      const p1 = document.getElementById('newPinInput').value.trim();
+      const p2 = document.getElementById('confirmPinInput').value.trim();
+      if (!/^\d{4}$/.test(p1)) {
+        showToast('Mã PIN phải gồm đúng 4 chữ số!', 'error');
+        return;
+      }
+      if (p1 !== p2) {
+        showToast('Hai mã PIN không khớp!', 'error');
+        return;
+      }
+      state.pin = p1;
+      saveState();
+      document.getElementById('newPinInput').value = '';
+      document.getElementById('confirmPinInput').value = '';
+      showToast('Đã đổi mã PIN thành công!', 'success');
+    }
+
+    function exportData() {
+      try {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'kenh-be-xem-v6-backup.json';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('Đã tải xuống file sao lưu!', 'success');
+      } catch (e) {
+        showToast('Không thể xuất file sao lưu.', 'error');
+      }
+    }
+
+    function importData(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (evt) {
+        try {
+          const imported = JSON.parse(evt.target.result);
+          if (!Array.isArray(imported.videos)) throw new Error('Invalid');
+          state = {
+            pin: imported.pin || state.pin || '1234',
+            videos: imported.videos,
+            timer: imported.timer || { remainingSeconds: 0, isRunning: false, isLocked: false }
+          };
+          saveState();
+          renderParentVideoList();
+          renderKidView();
+          updateTimerUI();
+          showToast('Khôi phục dữ liệu thành công!', 'success');
+        } catch (err) {
+          showToast('File sao lưu không hợp lệ!', 'error');
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    }
+
+    function confirmResetDefaults() {
+      openConfirmModal('Khôi phục toàn bộ về 3 video mẫu ban đầu?', () => {
+        state = cloneObj(DEFAULT_STATE);
+        activeChannel = 'all';
+        saveState();
+        renderParentVideoList();
+        renderKidView();
+        updateTimerUI();
+        showToast('Đã khôi phục dữ liệu mẫu.', 'success');
+      });
+    }
+
+    // ==================== TOAST & CONFIRM ====================
+    let toastTimer = null;
+    function showToast(msg, type) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.className = type === 'error' ? 'error' : (type === 'success' ? 'success' : '');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
+    }
+
+    function openConfirmModal(msg, onOk) {
+      document.getElementById('confirmMessage').textContent = msg;
+      confirmCallback = onOk;
+      document.getElementById('confirmModal').classList.remove('hidden');
+    }
+
+    function closeConfirmModal() {
+      document.getElementById('confirmModal').classList.add('hidden');
+      confirmCallback = null;
+    }
+
+    document.getElementById('confirmOkBtn').addEventListener('click', () => {
+      if (confirmCallback) confirmCallback();
+      closeConfirmModal();
+    });
+
+    // ==================== INIT ====================
+    window.addEventListener('DOMContentLoaded', () => {
+      renderKidView();
+      updateTimerUI();
+      if (state.timer.isLocked) {
+        showTimeUpOverlay();
+      } else if (state.timer.isRunning) {
+        ensureTimerLoop();
+      }
+    });
+  </script>
+</body>
+</html>
